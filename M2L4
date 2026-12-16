@@ -1,0 +1,164 @@
+#GetSet-----------------
+class Student {
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.setName("Aashish @Codingal");
+        System.out.println(s.getName());
+    }
+}
+
+
+
+#Area-------------
+// A sample class Shape which provides a method to get the Shape's area
+class Shape {
+    public double getArea() {
+    return 0;
+    }
+}
+
+// A triangle with base and height
+class Triangle extends Shape { // extended form the Shape class
+    private double base;
+    private double height;
+    public Triangle(double base, double height) {
+    this.base = base;
+    this.height = height;
+    }
+
+    public double getArea() { //area of triangle 1/2*b*h
+    //area using heron's formula can also be used here
+    return 0.5 * base * height;
+    }
+}
+
+// A SQUARE is a Shape with a specific side
+class Square extends Shape {
+    private double side;
+    public Square(double side) {
+    this.side = side;
+    }
+
+    public double getArea() {
+    return side * side;
+    }
+}
+
+class Main {
+    public static void main(String args[]) {
+    Shape[] shape = new Shape[2]; // Creating shape array of size 2
+    //instead of hardcoding the inout we can take input from user also
+    //a switch case could be created press 1 for area of square press 2 for area of triangle
+    shape[0] = new Square(5); // creating circle object at index 0
+    shape[1] = new Triangle(2, 2); // creating rectangle object at index 1
+    //Shape object is calling children classes method
+    System.out.println("Area of the Square: " + shape[0].getArea());
+    System.out.println("Area of the Triangle: " + shape[1].getArea());
+    }
+}
+
+
+
+
+
+
+#EmployeeSalary------------
+import java.util.Scanner;
+
+public class EmployeeSalaryMain {
+
+    public static Employee getEmployeeDetails() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter Id:");
+        int id = scanner.nextInt();
+
+        System.out.println("Enter Name:");
+        String name = scanner.next();  // use nextLine() if you want full name with spaces
+
+        System.out.println("Enter Salary:");
+        double salary = scanner.nextDouble();
+
+        Employee employee = new Employee();
+        employee.setEmployeeId(id);
+        employee.setEmployeeName(name);
+        employee.setSalary(salary);
+
+        return employee;
+    }
+
+    public static int getPFPercentage() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter PF percentage:");
+        return scanner.nextInt();
+    }
+
+    public static void main(String[] args) {
+        Employee employee = getEmployeeDetails();
+        int pf = getPFPercentage();
+
+        employee.calculateNetSalary(pf);
+
+        System.out.println("Id: " + employee.getEmployeeId());
+        System.out.println("Name: " + employee.getEmployeeName());
+        System.out.println("Salary: " + employee.getSalary());
+        System.out.println("Net Salary: " + employee.getNetSalary());
+    }
+}
+
+class Employee {
+    private int id;
+    private String name;
+    private double salary;
+    private double netSalary;
+
+    public int getEmployeeId() {
+        return id;
+    }
+
+    public void setEmployeeId(int id) {
+        this.id = id;
+    }
+
+    public String getEmployeeName() {
+        return name;
+    }
+
+    public void setEmployeeName(String name) {
+        this.name = name;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+
+    public void setSalary(double salary) {
+        this.salary = salary;
+    }
+
+    public double getNetSalary() {
+        return netSalary;
+    }
+
+    public void calculateNetSalary(int pfPercentage) {
+        double pfAmount = (salary * pfPercentage) / 100;
+        this.netSalary = salary - pfAmount;
+    }
+}
+
+
+
+
+
